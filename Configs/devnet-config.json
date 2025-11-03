@@ -1,0 +1,8 @@
+{
+  "rpcUrl": "https://api.devnet.solana.com",
+  "payee": "F1ctPayeeKey11111111111111111111111111111",
+  "price": 0.01,
+  "mint": "SOL",
+  "usdcMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+  "demoWallet": "DemoPayee1111111111111111111111111111111"
+}

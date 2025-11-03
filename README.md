@@ -1,42 +1,41 @@
-# x402-solana-upm
+# Sol402 Unity SDK
 
-## Overview
-The x402 payment protocol is designed for seamless integration with the Solana blockchain, enabling efficient payment processing and transaction management. This package provides the necessary tools and utilities to implement the x402 protocol in Unity projects.
+Unity UPM package delivering the x402 payment protocol workflow on Solana for the Solana x402 Hackathon 2025.
 
-## Installation
-To install the x402 package, add the following entry to your `manifest.json` file located in your Unity project's `Packages` directory:
+## Repository Layout
+- `Packages/com.bestuncle.sol402hackaton.unity` – source for the Sol402 Unity package (runtime, editor, samples, tests).
+- `Server` – TypeScript/Express demo backend that enforces the HTTP 402 flow.
+- `Documentation~` – developer docs, quickstarts, and video storyboard.
+- `.github/workflows` – CI for linting the demo server and validating the package manifest.
 
-```json
-{
-  "dependencies": {
-    "com.yourcompany.x402-solana-upm": "file:../path/to/x402-solana-upm"
-  }
-}
-```
+## Quick Start
+1. **Install the package**: add a file reference to `Packages/com.bestuncle.sol402hackaton.unity` inside your Unity project's `Packages/manifest.json`.
+2. **Install the Solana Unity SDK**: pull in `com.solana.unity` (RPC + Wallet + Programs assemblies) so the payment engine can build and submit transactions.
+3. **Configure Sol402**: open *Project Settings ▸ Sol402* to set the Devnet RPC endpoint, mint, and retry behaviour.
+4. **Run the demo server**:
+   ```powershell
+   cd Server
+   npm install
+   npm run dev
+   ```
+5. **Play the sample**: open the *01 - Minimal x402 Flow* sample, press Play, and watch `GetWithX402Async` unlock the resource.
 
-Make sure to replace `../path/to/x402-solana-upm` with the actual relative path to the package.
+### Wallet adapters
+- `InGameWallet` – ephemeral keypair for local testing.
+- `AccountWalletAdapter` – wraps a `Solana.Unity.Wallet.Account` (perfect for Devnet hot wallets).
+- `PhantomWalletAdapter` – bridges to a WebGL JavaScript layer that communicates with Phantom.
 
-## Usage
-After installation, you can start using the x402 payment protocol in your Unity project. The main components include:
+### WebGL + Phantom setup
+- Switch Unity to the WebGL platform; `Sol402Phantom.jslib` (under `Packages/com.bestuncle.sol402hackaton.unity/Runtime/Wallets/Phantom/Plugins/WebGL`) is included automatically when the package is installed.
+- Host the generated WebGL build from `https://` (required by Phantom) and open it with the Phantom browser extension enabled.
+- Approve the signature prompt inside Phantom and watch the browser console for `Sol402` logs to confirm the bridge hand‑shake and transaction flow.
 
-- **X402PaymentProcessor**: Handles payment processing logic.
-- **X402PaymentConfig**: Manages configuration settings for payment processing.
-- **SolanaRpcClient**: Facilitates RPC calls to the Solana blockchain.
-- **SolanaWebSocketClient**: Manages WebSocket connections to the Solana blockchain.
-- **SolanaKeypair**: Represents a Solana keypair for signing transactions.
-- **X402Logger**: Provides logging utilities for debugging and monitoring.
-
-## Demo
-A demo scene is included in the package to showcase the functionality of the x402 payment protocol. To run the demo:
-
-1. Open the `X402Demo` scene located in the `Samples` folder.
-2. Follow the instructions in the `Samples/X402Demo/README.md` for setup and execution.
-
-## Hackathon Information
-This project is developed as part of the Solana x402 Hackathon 2025. For more details, visit the official hackathon website.
-
-## Contributing
-Contributions are welcome! Please submit a pull request or open an issue for any enhancements or bug fixes.
+## Hackathon Deliverables
+- Unity SDK with `X402Client`, `X402PaymentEngine`, wallet abstractions (`InGameWallet`, `AccountWalletAdapter`, `PhantomWalletAdapter`), and configuration UI.
+- Phantom WebGL bridge plus the Minimal sample scene demonstrating the end-to-end flow.
+- Demo HTTP server that now validates the payee, mint, and amount before unlocking the resource.
+- Documentation set: quickstart, API overview, Devnet configuration, and demo video storyboard.
+- GitHub Actions workflow that keeps the package linted and verified.
 
 ## License
-This project is licensed under the MIT License. See the LICENSE file for more details.
+MIT © BestUncle (scrooge3056@gmail.com)

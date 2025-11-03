@@ -1,0 +1,22 @@
+{
+  "name": "com.bestuncle.sol402hackaton.unity",
+  "displayName": "Sol402 Unity SDK",
+  "version": "0.1.0",
+  "unity": "6000.0",
+  "description": "Unity integration helpers for the x402 payment protocol on Solana.",
+  "keywords": ["solana", "x402", "payments"],
+  "author": {
+    "name": "BestUncle",
+    "email": "scrooge3056@gmail.com"
+  },
+  "dependencies": {
+    "com.solana.unity": "https://github.com/solana-mobile/solana-unity-sdk.git#upm"
+  },
+  "samples": [
+    {
+      "displayName": "01 - Minimal x402 Flow",
+      "description": "Shows how to unlock a protected HTTP resource with GetWithX402Async.",
+      "path": "Samples~/01-Minimal402"
+    }
+  ]
+}

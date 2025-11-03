@@ -1,0 +1,28 @@
+{
+  "name": "sol402-demo-server",
+  "version": "0.1.0",
+  "description": "Demo HTTP 402 server for the Sol402 Unity SDK.",
+  "main": "dist/index.js",
+  "scripts": {
+    "dev": "ts-node-dev --respawn --transpile-only src/index.ts",
+    "build": "tsc -p .",
+    "start": "node dist/index.js",
+    "lint": "eslint src --ext .ts"
+  },
+  "dependencies": {
+    "@solana/web3.js": "^1.95.0",
+    "body-parser": "^1.20.3",
+    "express": "^4.19.2"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.21",
+  "@types/node": "^20.14.5",
+  "@typescript-eslint/eslint-plugin": "^7.13.1",
+  "@typescript-eslint/parser": "^7.13.1",
+  "eslint": "^9.5.0",
+  "eslint-config-prettier": "^9.1.0",
+  "eslint-plugin-import": "^2.29.1",
+    "ts-node-dev": "^2.0.0",
+    "typescript": "^5.4.0"
+  }
+}

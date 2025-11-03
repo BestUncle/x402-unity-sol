@@ -1,0 +1,29 @@
+name: ci
+
+on:
+  push:
+    branches: ["main", "experiment_initial"]
+  pull_request:
+
+jobs:
+  lint-demo-server:
+    name: Lint demo server
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: Server
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - run: npm install
+      - run: npm run lint
+
+  validate-package-manifest:
+    name: Validate Unity package manifest
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check package.json integrity
+        run: node -e "require('./Packages/com.bestuncle.sol402hackaton.unity/package.json'); console.log('Unity package manifest OK');"
