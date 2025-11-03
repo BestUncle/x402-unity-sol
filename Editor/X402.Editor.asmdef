@@ -1,0 +1,9 @@
+{
+  "name": "x402-solana-upm.editor",
+  "references": [],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "optionalUnityReferences": [],
+  "version": "1.0.0"
+}

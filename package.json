@@ -1,0 +1,24 @@
+{
+  "name": "x402-solana-upm",
+  "version": "1.0.0",
+  "description": "A Unity package for the x402 payment protocol on Solana.",
+  "main": "Runtime/X402PaymentProcessor.cs",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "Unity",
+    "Solana",
+    "x402",
+    "payment",
+    "protocol"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "dependencies": {
+    "solana-web3.js": "^1.0.0"
+  },
+  "devDependencies": {
+    "jest": "^27.0.0"
+  }
+}

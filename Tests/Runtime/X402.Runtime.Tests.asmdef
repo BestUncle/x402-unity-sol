@@ -1,0 +1,13 @@
+{
+  "name": "X402.Runtime.Tests",
+  "references": [
+    "X402.Runtime"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": []
+}

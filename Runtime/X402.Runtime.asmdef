@@ -1,0 +1,14 @@
+{
+  "name": "X402.Runtime",
+  "references": [],
+  "includePlatforms": [
+    "Editor",
+    "Windows",
+    "Mac",
+    "Linux",
+    "iOS",
+    "Android"
+  ],
+  "optionalUnityReferences": [],
+  "version": "1.0.0"
+}
